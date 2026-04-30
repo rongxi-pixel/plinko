@@ -1,10 +1,13 @@
 import random
-import os # os module let my program interact with the system, files, folders, terminal
 import time # for delays
 
-money = float(input("How much money you want to start with?"))
-
-slots_list = [110,41,10,5,3,1.5,1,0.5,0.3,0.5,1,1.5,3,5,10,41,110]
+def add_user_detail(player_info):
+    """adding and updating dictionary value"""
+    name = input("Enter your name: ").capitalize()
+    location = input("Enter your location(city/country): ").capitalize()
+    player_info['name']=name
+    player_info['location']=location
+    return  player_info
 
 def drop():
     slot_position = 0
@@ -22,14 +25,13 @@ def drop():
         positions.append(slot_position)
 #To see which number it goes in at last
     return slots_list[slot_position], path, positions
-
-
+    
 # showcase the model and the slot of the plinko
 # equals to none means the function can be used with or without animation data
 # position is an optional parameter, if no need to pass anything, it defaults to None
 def board(positions = None):
     rows = 18
-    print("-------ಠ益ಠ-------: Plinko Board :-------ಠ益ಠ--------\n")
+    
     for i in range(2,rows):
         print("  "*(rows-i), end = " ")# determine the spaces
        
@@ -57,19 +59,33 @@ def force(message, current_money):
            
 
 #Main game loop
+def main():
+    """
+    Main routine
+    contains dictionary and menu
+    """
+    player_info= {"name":"","location":"","hight_score":,"lifetime_losses":}
+    add_user_detail(player_info)
+    
+main()
+
+money = float(input("How much money you want to start with?"))
+
+slots_list = [110,41,10,5,3,1.5,1,0.5,0.3,0.5,1,1.5,3,5,10,41,110]
+print("-------ಠ益ಠ-------: Plinko Board :-------ಠ益ಠ--------\n")
 while True:
     if money <= 0:
         print("You are out of money! Game over.")
         break
-   
+       
     board()
 
     print(f"\nYou currently have ${money:.2f}")
-   
+       
     bet=force("How much money do you want to bet?",money)
-   
+       
     x = input("Enter y to drop, enter n to stop").lower()
-   
+       
     if x == "n":
         print("Thank you for playing our game, see you!")
         break
@@ -77,17 +93,17 @@ while True:
     elif x == "y":
         money -= bet
         final_slot,path, positions = drop()
-#######Animation#############################################################
+    #Animation
         for i in range(len(positions)):
-            os.system('cls' if os.name == 'nt' else 'clear')
-            board(positions[:i+1])
-            time.sleep(0.1)
+            print("\n" * 5) #print 5 empt lines to clear the view
+            board(positions[:i+1])#Show everything from the beginning of the list up until the current step
+            time.sleep(0.3) 
 
-#############################################################################      
+
         amount = bet*final_slot
         money += amount
         money = round(money, 2)
-       
+           
         print("\n-------------------------------------")          
         print("path:"," ".join(path))
 
@@ -101,3 +117,4 @@ while True:
         print("-------------------------------------\n")
     else:
         print("Please input y or n")
+
